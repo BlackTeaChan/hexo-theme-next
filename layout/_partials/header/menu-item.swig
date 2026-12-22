@@ -1,6 +1,7 @@
 {% macro render(name, itemName, value) %}
 
-  {%- set itemURL = value.split('||')[0] | trim %}
+  {%- set parts = value.split('||') %}
+  {%- set itemURL = parts[0] | trim %}
   {%- if itemURL.indexOf('http') != 0 %}
     {%- set itemURL = itemURL | replace('//', '/') %}
   {%- endif %}
@@ -8,7 +9,10 @@
 
     {%- set menuText = __('menu.' + name) | replace('menu.', '') %}
     {%- if theme.menu_settings.icons %}
-      {%- set menuIcon = '<i class="fa fa-fw fa-' + value.split('||')[1] | trim + '"></i>' %}
+      {%- set iconName = parts[1] | default('') | trim %}
+      {%- set menuIcon = '<i class="fa fa-fw fa-' + iconName + '"></i>' %}
+    {%- else %}
+      {%- set menuIcon = '' %}
     {%- endif %}
 
     {%- set menuBadge = '' %}

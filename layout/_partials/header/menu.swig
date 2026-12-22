@@ -17,7 +17,7 @@
       {% else %}
         {# Main Menu (standard menu items) #}
         {%- set itemName = name.toLowerCase() %}
-        {{- menu_item.render(name, itemName, respath) | trim }}
+        {{ menu_item.render(name, itemName, respath) }}
       {%- endif %}
     {%- endfor %}
 
